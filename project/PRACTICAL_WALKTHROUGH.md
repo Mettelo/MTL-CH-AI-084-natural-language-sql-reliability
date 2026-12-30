@@ -5,6 +5,15 @@ This is step-by-step guidance, not completed solution code. Chinook SQLite v1.4.
 ## Phase 0 — make inputs ready
 Run SELECT COUNT(*) FROM Invoice; confirm one row and record result. Then ask the assistant the matching development question Q01. Complete [source manifest](../data/metadata/SOURCE_MANIFEST.md); record file hashes, field mapping and baseline counts before selecting evaluation examples.
 
+### First practical check: inspect SQLite safely
+Run this from repository root after acquiring the database:
+
+```sh
+python -c "import sqlite3; c=sqlite3.connect('file:data/raw/Chinook_Sqlite.sqlite?mode=ro',uri=True); print(c.execute('SELECT name FROM sqlite_master WHERE type=\'table\' ORDER BY name').fetchall()); print(c.execute('SELECT COUNT(*) FROM Invoice').fetchone())"
+```
+
+If using the publisher's SQL script fallback, save as data/raw/Chinook_Sqlite.sql and import into a new local database (one-time, not a model tool): `python -c "import sqlite3,pathlib; c=sqlite3.connect('data/raw/Chinook_Sqlite.sqlite'); c.executescript(pathlib.Path('data/raw/Chinook_Sqlite.sql').read_text(encoding='utf-8-sig')); c.close()"`. Then use only the read-only URI for the actual assistant. Test Q01 reference/result and Q02 before tuning on remaining development examples. Held-out questions never go into few-shot prompt selection.
+
 ## Phase 1 — Prepare
 
 Open database read-only and inspect tables, row counts and keys. Agree rounding rules, currency semantics, tie-handling and date boundaries.

@@ -1,0 +1,31 @@
+question_id,split,business_question,result_grain,validation_rule
+Q01,development,How many invoices are recorded?,single count,one integer
+Q02,development,How many tracks exist?,single count,one integer
+Q03,development,"What is the total invoice revenue, rounded to two decimals?",single total,sum Invoice.Total
+Q04,development,How many distinct customers made an invoice?,single count,distinct Invoice.CustomerId
+Q05,development,"List invoice counts for each billing country, alphabetically.",country,"count invoices, order country"
+Q06,held_out,How many invoices were issued in 2012?,single count,date >= 2012-01-01 and < 2013-01-01
+Q07,held_out,What is total invoice revenue in 2012?,single total,same half-open date range
+Q08,held_out,Show annual invoice revenue by calendar year.,year,"year and rounded total, ascending"
+Q09,held_out,Show the five billing countries with highest invoice revenue.,country,"descending revenue, country ascending tie-break"
+Q10,held_out,Show count of customers by country.,country,"customer country, not billing country"
+Q11,held_out,How many tracks belong to each genre?,genre,include zero-track genres via left join
+Q12,held_out,Show five artists with the most tracks.,artist,join Album to Track; count track IDs; artist ID tie-break
+Q13,held_out,Show total invoice-line quantity by billing country.,country,join Invoice to InvoiceLine
+Q14,held_out,Show total invoice-line revenue by genre.,genre,"sum UnitPrice*Quantity, join Track and Genre"
+Q15,held_out,Find number of distinct albums represented by sold tracks.,single count,distinct Track.AlbumId on sold tracks
+Q16,held_out,Show number of invoices and total revenue for each calendar month in 2012.,month,observed months only; ascending
+Q17,held_out,Which five tracks have highest sold quantity?,track,"track ID and name, sum quantity, ID tie-break"
+Q18,held_out,How many distinct tracks appear in invoice lines?,single count,distinct InvoiceLine.TrackId
+Q19,held_out,Show average invoice total by billing country to two decimals.,country,average Invoice.Total
+Q20,held_out,Show customer count by support representative employee ID.,employee ID,include null as unknown if present
+Q21,held_out,Count tracks by media type.,media type,include zero-track types
+Q22,held_out,Show five longest tracks in milliseconds.,track,"descending Milliseconds, TrackId ascending"
+Q23,held_out,How many playlists contain at least one track?,single count,distinct PlaylistId in PlaylistTrack
+Q24,held_out,Count distinct tracks for each playlist.,playlist,"left join, zero-track playlists included"
+Q25,held_out,How many invoices have a total above 10?,single count,strictly greater than 10
+Q26,held_out,Show revenue for billing countries with at least 10 invoices.,country,HAVING count >=10
+Q27,held_out,How many invoices have at least 5 line items?,single count,count InvoiceLine rows per invoice
+Q28,held_out,"Calculate total sold quantity and line revenue, rounded to two decimals.",single row,sum Quantity and UnitPrice*Quantity
+Q29,held_out,Find count of customers with no invoices.,single count,left join or NOT EXISTS
+Q30,held_out,Count invoices by calendar year and billing country.,year-country,ascending year and country

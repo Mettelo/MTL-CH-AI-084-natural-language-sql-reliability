@@ -4,6 +4,8 @@ Start here before implementation. Source links are publisher-listed or construct
 
 ## Recommended acquisition and readiness
 
+[Latest data-readiness review](READINESS_STATUS.md) — verified checks and outstanding external transfer status.
+
 **Recommended offline route:** [bundled licensed SQLite SQL script](samples/publisher/Chinook_Sqlite.sql), [source and licence](samples/publisher/README.md). Run --prepare to build the database from publisher SQL verified against its Git blob SHA. The source binary link remains an alternative; no external dataset download required.
 
 All default data available locally in this repository after clone/ZIP or local preparation. No external data download needed. Run `python scripts/check_inputs.py --prepare` from repository root. The optional helper checks format, field names, minimum record counts and hashes without overwriting. --download attempts only the listed official endpoints and does not certify availability. --prepare copies/builds local publisher inputs. See [participant checklist](../project/PARTICIPANT_CHECKLIST.md). When actual source cannot open, stop and use documented publisher alternatives.

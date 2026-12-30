@@ -1,0 +1,2 @@
+# Publisher input
+Chinook v1.4.5, Luis Rocha, MIT [licence](LICENSE-Chinook.md). Unmodified [publisher SQL](https://github.com/lerocha/chinook-database/blob/v1.4.5/ChinookDatabase/DataSources/Chinook_Sqlite.sql), blob SHA 3989874548c7be6156a49d3b37800c3ee9b2a6d1. Publisher describes customer/employee details as fictional; use aggregate outputs only. `python scripts/check_inputs.py --prepare` creates local exercise DB.

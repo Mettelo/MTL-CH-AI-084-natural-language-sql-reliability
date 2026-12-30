@@ -1,0 +1,33 @@
+{
+  "inputs": [
+    [
+      "data/raw/Chinook_Sqlite.sqlite",
+      "sqlite",
+      1,
+      [
+        "Invoice",
+        "InvoiceLine",
+        "Customer",
+        "Track",
+        "Album",
+        "Artist",
+        "Genre",
+        "MediaType",
+        "Playlist",
+        "PlaylistTrack"
+      ]
+    ],
+    [
+      "data/samples/questions.csv",
+      "csv",
+      30,
+      [
+        "question_id",
+        "split",
+        "business_question"
+      ]
+    ]
+  ],
+  "sql": "data/samples/publisher/Chinook_Sqlite.sql",
+  "sql_sha": "3989874548c7be6156a49d3b37800c3ee9b2a6d1"
+}
